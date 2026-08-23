@@ -2,7 +2,7 @@ import React from 'react';
 import { Link, useNavigate, useLocation, Outlet } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { useEvent } from '../context/EventContext';
-import { LayoutDashboard, Users, Trophy, CalendarDays, History, LogOut, Radio, HelpCircle } from 'lucide-react';
+import { LayoutDashboard, Users, Trophy, CalendarDays, History, LogOut, Radio, HelpCircle, FileSpreadsheet } from 'lucide-react';
 
 const AdminLayout = () => {
   const { user, logout } = useAuth();
@@ -25,11 +25,13 @@ const AdminLayout = () => {
 
   const navItems = [
     { name: 'Dashboard', path: '/admin/dashboard', icon: LayoutDashboard },
+    { name: 'Import PPTX', path: '/admin/import', icon: FileSpreadsheet },
     { name: 'Players', path: '/admin/players', icon: Users },
     { name: 'Teams', path: '/admin/teams', icon: Trophy },
     { name: 'Events', path: '/admin/events', icon: CalendarDays },
     { name: 'Auction History', path: '/admin/auction-history', icon: History },
   ];
+
 
   return (
     <div style={{ display: 'flex', minHeight: '100vh', backgroundColor: '#030712' }}>

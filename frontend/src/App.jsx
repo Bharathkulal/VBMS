@@ -10,12 +10,21 @@ import AdminLayout from './layouts/AdminLayout';
 // Pages
 import Login from './pages/Login';
 import AdminDashboard from './pages/AdminDashboard';
+import AdminImport from './pages/AdminImport';
 import AdminPlayers from './pages/AdminPlayers';
 import AdminTeams from './pages/AdminTeams';
 import AdminEvents from './pages/AdminEvents';
 import AdminAuctionHistory from './pages/AdminAuctionHistory';
 import OperatorDashboard from './pages/OperatorDashboard';
 import PresentationScreen from './pages/PresentationScreen';
+
+// User side pages
+import UserHome from './pages/UserHome';
+import UserTeams from './pages/UserTeams';
+import UserTeamDetail from './pages/UserTeamDetail';
+import UserPlayers from './pages/UserPlayers';
+import UserPlayerDetail from './pages/UserPlayerDetail';
+import UserResults from './pages/UserResults';
 
 // Shortcuts Dedicated View
 const OperatorShortcuts = () => {
@@ -81,8 +90,16 @@ function App() {
         <SocketProvider>
           <EventProvider>
             <Routes>
-              {/* Public login */}
-              <Route path="/login" element={<Login />} />
+              {/* User Side Public Routes */}
+              <Route path="/" element={<UserHome />} />
+              <Route path="/public/teams" element={<UserTeams />} />
+              <Route path="/public/teams/:id" element={<UserTeamDetail />} />
+              <Route path="/public/players" element={<UserPlayers />} />
+              <Route path="/public/players/:id" element={<UserPlayerDetail />} />
+              <Route path="/public/results" element={<UserResults />} />
+
+              {/* Public login bypass */}
+              <Route path="/login" element={<Navigate to="/operator" replace />} />
 
               {/* Operator desks */}
               <Route path="/operator" element={<OperatorDashboard />} />
@@ -95,6 +112,7 @@ function App() {
               <Route path="/admin" element={<AdminLayout />}>
                 <Route index element={<Navigate to="/admin/dashboard" replace />} />
                 <Route path="dashboard" element={<AdminDashboard />} />
+                <Route path="import" element={<AdminImport />} />
                 <Route path="players" element={<AdminPlayers />} />
                 <Route path="players/new" element={<AdminPlayers />} /> {/* Modal will trigger easily */}
                 <Route path="teams" element={<AdminTeams />} />
@@ -103,7 +121,7 @@ function App() {
               </Route>
 
               {/* Fallback routing */}
-              <Route path="*" element={<Navigate to="/login" replace />} />
+              <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
           </EventProvider>
         </SocketProvider>
@@ -113,3 +131,4 @@ function App() {
 }
 
 export default App;
+

@@ -546,9 +546,57 @@ const OperatorDashboard = () => {
           </div>
         </div>
 
-        {/* Right Side: Recent list & Shortcut cheatsheets */}
+        {/* Right Side: Live Projector Preview & Actions */}
         <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
           
+          {/* Live Preview Monitor Screen */}
+          <div className="glass-card" style={{ padding: '20px', border: '1px solid rgba(245, 158, 11, 0.3)' }}>
+            <h4 style={{ fontSize: '14px', fontWeight: 'bold', color: '#f59e0b', marginBottom: '12px', display: 'flex', alignItems: 'center', gap: '8px' }}>
+              <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: '#10b981', display: 'inline-block' }}></span>
+              <span>LIVE PROJECTOR PREVIEW</span>
+            </h4>
+            
+            {/* Projector mini view simulator */}
+            <div style={{
+              background: activeEvent?.primaryColor || '#0b0f19',
+              aspectRatio: '16/9',
+              borderRadius: '8px',
+              border: '1px solid rgba(255,255,255,0.05)',
+              display: 'flex',
+              flexDirection: 'column',
+              justifyContent: 'space-between',
+              padding: '12px',
+              position: 'relative',
+              overflow: 'hidden'
+            }}>
+              {currentPlayer ? (
+                <>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                    <div style={{ fontSize: '10px', fontWeight: 'bold', color: '#f59e0b' }}>#{currentPlayer.serialNumber}</div>
+                    <div style={{ fontSize: '9px', color: '#64748b' }}>{currentPlayer.position}</div>
+                  </div>
+                  <div style={{ display: 'flex', gap: '10px', alignItems: 'center', margin: '8px 0' }}>
+                    <div style={{ width: '40px', height: '40px', borderRadius: '4px', background: 'rgba(255,255,255,0.05)', overflow: 'hidden' }}>
+                      {currentPlayer.photo && <img src={`http://localhost:5000${currentPlayer.photo}`} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />}
+                    </div>
+                    <div>
+                      <div style={{ fontSize: '14px', fontWeight: 'bold', color: '#f8fafc' }}>{currentPlayer.name}</div>
+                      <div style={{ fontSize: '9px', color: '#94a3b8' }}>OVR: {currentPlayer.overallRating} | Base: ₹{currentPlayer.basePrice.toLocaleString()}</div>
+                    </div>
+                  </div>
+                  <div style={{ borderTop: '1px solid rgba(255,255,255,0.05)', paddingTop: '6px', display: 'flex', justifyContent: 'space-between', fontSize: '9px', color: '#64748b' }}>
+                    <span>{currentPlayer.college || 'No College'}</span>
+                    <span style={{ color: currentPlayer.status === 'SOLD' ? '#10b981' : '#f59e0b', fontWeight: 'bold' }}>{currentPlayer.status}</span>
+                  </div>
+                </>
+              ) : (
+                <div style={{ margin: 'auto', textAlign: 'center', color: '#64748b', fontSize: '11px' }}>
+                  Stage Projector is Idle
+                </div>
+              )}
+            </div>
+          </div>
+
           {/* Play screen quick link */}
           <div className="glass-card" style={{ padding: '24px', background: 'linear-gradient(135deg, rgba(59,130,246,0.1), rgba(139,92,246,0.05))', border: '1px solid rgba(59,130,246,0.2)' }}>
             <h4 style={{ fontSize: '15px', fontWeight: 'bold', display: 'flex', alignItems: 'center', gap: '8px' }}>

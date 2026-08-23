@@ -1,4 +1,4 @@
-import React, { createContext, useState, useEffect, useContext } from 'react';
+import React, { createContext, useState, useContext, useEffect } from 'react';
 
 const AuthContext = createContext(null);
 
@@ -8,46 +8,42 @@ export const AuthProvider = ({ children }) => {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const fetchMe = async () => {
+    const fetchUser = async () => {
       if (!token) {
         setLoading(false);
         return;
       }
-
       try {
-        const response = await fetch('http://localhost:5000/api/auth/me', {
+        const res = await fetch('http://localhost:5000/api/auth/me', {
           headers: {
-            Authorization: `Bearer ${token}`,
-          },
+            Authorization: `Bearer ${token}`
+          }
         });
-        const data = await response.json();
-
+        const data = await res.json();
         if (data.success) {
           setUser(data.user);
         } else {
-          // Token expired or invalid
           logout();
         }
       } catch (err) {
-        console.error('Error validating token:', err);
-        logout();
+        console.error('Failed to restore auth session:', err);
       } finally {
         setLoading(false);
       }
     };
-
-    fetchMe();
+    fetchUser();
   }, [token]);
 
   const login = async (username, password) => {
     try {
-      const response = await fetch('http://localhost:5000/api/auth/login', {
+      const res = await fetch('http://localhost:5000/api/auth/login', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ username, password }),
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ username, password })
       });
-      const data = await response.json();
-
+      const data = await res.json();
       if (data.success) {
         localStorage.setItem('vb_token', data.token);
         setToken(data.token);
@@ -57,7 +53,7 @@ export const AuthProvider = ({ children }) => {
         return { success: false, message: data.message };
       }
     } catch (err) {
-      return { success: false, message: 'Server connection failed' };
+      return { success: false, message: 'Server connection failed.' };
     }
   };
 
