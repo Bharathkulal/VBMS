@@ -98,8 +98,8 @@ function App() {
               <Route path="/public/players/:id" element={<UserPlayerDetail />} />
               <Route path="/public/results" element={<UserResults />} />
 
-              {/* Public login bypass */}
-              <Route path="/login" element={<Navigate to="/operator" replace />} />
+              {/* Public login */}
+              <Route path="/login" element={<Login />} />
 
               {/* Operator desks */}
               <Route path="/operator" element={<OperatorDashboard />} />
